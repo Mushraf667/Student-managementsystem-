@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Student Management System</h1>
+    <p>Manage your student records</p>
+</header>
+
+<div class="container">
+
+    <section class="form-section">
+        <h2 id="formTitle">Add Student</h2>
+
+        <form id="studentForm">
+            <input type="hidden" id="editingId">
+
+            <input type="text" id="student_name"
+                placeholder="Student Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email" required>
+
+            <input type="tel" id="phone_number"
+                placeholder="Phone Number" required>
+
+            <input type="text" id="department"
+                placeholder="Department" required>
+
+            <select id="year" required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+
+            <input type="date" id="admission_date" required>
+
+            <select id="fee_status" required>
+                <option value="">Select Fee Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+
+            <button type="submit" id="submitBtn">Add Student</button>
+            <button type="button" id="cancelBtn" class="cancel hidden">
+                Cancel
+            </button>
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>Student Details</h2>
+
+        <button onclick="loadStudents()">Refresh Students</button>
+
+        <input type="text" id="search"
+            placeholder="Search students...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Admission Date</th>
+                    <th>Fee Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+                <tr>
+                    <td colspan="9">Loading students...</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
